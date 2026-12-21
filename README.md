@@ -45,6 +45,15 @@ The data are 63 press conferences. The models train on 2011–2019, with the las
 - The posterior predictive check had too little power to say whether the model fits.
 - The relation between trigger phrases and direction words changed between the training and test periods, but every model here assumes it is fixed.
 
+## Next steps
+
+Planned for version 2. None of this is implemented yet, and every result above is from version 1.
+
+1. **Stop the encoder from seeing the answer.** At test time, infer the latent state only from words that come before the one being predicted. Then re-score the neural models, so that their results are true next-word forecasts. This comes first because later comparisons depend on it.
+2. **Centre the output bias `c` on the data.** Its prior is centred at zero with a standard deviation of 0.5, but a rare word needs a value near −8, which is 16 standard deviations away. Centring each word's prior on its log frequency in the fit split means `c` only has to learn departures from the base rate.
+3. **Use a richer approximation and check it against HMC.** Replace the mean-field family with one that can represent correlation between weights. Then run Hamiltonian Monte Carlo (HMC) on the simulated data, where the model is small enough to sample, as a reference for both approximations. This would test directly whether mean-field causes the narrow intervals.
+4. **Repeat the coverage study.** Run it on about 20 simulated corpora, so that the coverage figures have error bars. The latent state is only identified up to a rotation, so the comparison with the truth should use quantities that a rotation does not change.
+
 ## Files
 
 | Path | Contents |
