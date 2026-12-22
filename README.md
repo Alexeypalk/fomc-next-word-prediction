@@ -1,6 +1,6 @@
 # What does the Fed say next?
 
-> **Correction, December 2026.** The main result below, that 90% credible intervals cover the truth only 53.6% of the time, came mostly from a flaw in the coverage test. With a fair test on 20 simulated corpora, coverage is about 85%. [Version 2](https://github.com/Alexeypalk/fomc-next-word-prediction-v2) explains the flaw and carries out the next steps listed here. Everything below is version 1 as I presented it in class.
+> **Correction, December 2026.** The main result below, that 90% credible intervals cover the truth only 53.6% of the time, came mostly from a flaw in the coverage test. With a fair test on 20 simulated corpora, coverage is about 85%. [Version 2](https://github.com/Alexeypalk/fomc-next-word-prediction-v2) explains the flaw and carries out the next steps listed here. The rest of this page is version 1, kept as it was.
 
 A Bayesian neural language model of Federal Reserve press conferences, and a test of whether its uncertainty can be trusted.
 
